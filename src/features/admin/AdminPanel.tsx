@@ -16,6 +16,8 @@ import {
   Plus,
 } from "lucide-react";
 import { adminService } from "../../services/admin.service";
+import { apiService } from "../../services/api.service";
+import { API_ENDPOINTS } from "../../services/api.config";
 import { AdminUser, AdminTab } from "./types";
 import { workspaceService, Workspace } from "../../services/workspace.service";
 import { useAuthContext } from "../../context/AuthContext";
@@ -175,6 +177,20 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({
       setError(err.message || "Failed to delete workspace");
     } finally {
       setIsLoading(false);
+    }
+  };
+
+  const handleToggleSyncSchedule = async (workspaceId: number, enabled: boolean) => {
+    try {
+      await apiService.put(
+        `${API_ENDPOINTS.ADMIN.WORKSPACES_BASE}/${workspaceId}/sync-schedule-toggle`,
+        { enabled }
+      );
+      toast.success(`Sync Schedule ${enabled ? "enabled" : "disabled"} for workspace`);
+      await fetchData();
+    } catch (err: any) {
+      console.error("Failed to toggle sync schedule:", err);
+      toast.error(err?.message || "Failed to toggle sync schedule");
     }
   };
 
@@ -447,6 +463,7 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({
                     workspaceTypes={workspaceTypes}
                     handleCreateWorkspace={handleCreateWorkspace}
                     handleDeleteWorkspace={handleDeleteWorkspace}
+                    handleToggleSyncSchedule={handleToggleSyncSchedule}
                     isLoading={isLoading}
                   />
                 )}

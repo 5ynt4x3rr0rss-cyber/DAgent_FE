@@ -108,7 +108,8 @@ export const API_ENDPOINTS = {
     GET_STAGED_KNOWLEDGE: '/api/admin/staged_knowledge',
     TRIGGER_INDEXING: '/api/admin/trigger_indexing',
     TOGGLE_CHAT_PUBLIC: '/api/admin/chats/toggle-public',
-    SHARE_CHAT: '/api/admin/chats/share'
+    SHARE_CHAT: '/api/admin/chats/share',
+    WORKSPACES_BASE: '/api/admin/workspaces',
   },
   PROMPTS: {
     GET_TYPES: '/api/prompt-types',
@@ -128,5 +129,9 @@ export const API_ENDPOINTS = {
   LLM: {
     PROVIDERS: '/api/llm/providers',
     ASSIGNMENTS: '/api/llm/assignments',
+  },
+  SYNC_SCHEDULES: {
+    BASE: '/api/sync-schedules',
+    ACCESS: '/api/sync-schedules/access',
   },
 }

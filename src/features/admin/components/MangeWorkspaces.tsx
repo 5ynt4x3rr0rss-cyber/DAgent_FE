@@ -18,6 +18,7 @@ interface MangeWorkspaceProps {
   workspaceTypes: any[];
   handleCreateWorkspace: () => void;
   handleDeleteWorkspace: (id: number) => void;
+  handleToggleSyncSchedule: (workspaceId: number, enabled: boolean) => void;
   isLoading: boolean;
 }
 
@@ -33,6 +34,7 @@ export const MangeWorkspace: React.FC<MangeWorkspaceProps> = ({
   workspaceTypes,
   handleCreateWorkspace,
   handleDeleteWorkspace,
+  handleToggleSyncSchedule,
   isLoading,
 }) => {
   const [workspaceToDelete, setWorkspaceToDelete] = useState<Workspace | null>(
@@ -98,6 +100,22 @@ export const MangeWorkspace: React.FC<MangeWorkspaceProps> = ({
                     <option value="Generic">Generic</option>
                   )}
                 </select>
+              </div>
+              <div className="flex flex-col justify-end">
+                <label className="block text-xs font-semibold text-[var(--text-secondary)] mb-1.5 ml-1">
+                  Sync Schedule
+                </label>
+                <div
+                  className="flex items-center gap-2 px-3 py-2.5 rounded-xl border border-[var(--border)] bg-[var(--bg)] h-[46px] opacity-75"
+                  title="Sync Schedule is disabled by default when creating a workspace"
+                >
+                  <span className="relative inline-flex h-5 w-9 items-center rounded-full bg-gray-300 dark:bg-gray-600 cursor-not-allowed">
+                    <span className="inline-block h-3.5 w-3.5 translate-x-1 transform rounded-full bg-white" />
+                  </span>
+                  <span className="text-xs font-medium text-[var(--text-secondary)] whitespace-nowrap">
+                    Disabled (Default)
+                  </span>
+                </div>
               </div>
               <button
                 onClick={handleCreateWorkspace}
@@ -222,7 +240,7 @@ export const MangeWorkspace: React.FC<MangeWorkspaceProps> = ({
           header="Session/WorkSpace ID"
           headerClassName="!bg-[var(--bg)]/50 !text-[var(--text-secondary)] font-semibold text-xs uppercase tracking-wider !px-6 !py-4 !border-b !border-[var(--border)] text-left"
           className="!px-6 !py-4 !border-b !border-[var(--border)]"
-          style={{ width: "25%" }}
+          style={{ width: "23%" }}
           body={(ws: Workspace) => (
             <div
               className="font-mono text-[11px] text-[var(--text-secondary)] break-all select-all inline-block"
@@ -233,10 +251,37 @@ export const MangeWorkspace: React.FC<MangeWorkspaceProps> = ({
           )}
         />
         <Column
+          header="Sync Schedule"
+          headerClassName="!bg-[var(--bg)]/50 !text-[var(--text-secondary)] font-semibold text-xs uppercase tracking-wider !px-6 !py-4 !border-b !border-[var(--border)] text-center"
+          className="!px-6 !py-4 !border-b !border-[var(--border)] text-center"
+          style={{ width: "12%" }}
+          body={(ws: Workspace) => {
+            const enabled = Boolean(ws.sync_schedule_enabled);
+            return (
+              <div className="flex items-center justify-center">
+                <button
+                  type="button"
+                  onClick={() => handleToggleSyncSchedule(ws.id, !enabled)}
+                  title={enabled ? "Disable Sync Schedule for this workspace" : "Enable Sync Schedule for this workspace"}
+                  className={`relative inline-flex h-6 w-11 items-center rounded-full transition-colors cursor-pointer ${
+                    enabled ? "bg-blue-600" : "bg-gray-300 dark:bg-gray-600"
+                  }`}
+                >
+                  <span
+                    className={`inline-block h-4 w-4 transform rounded-full bg-white transition-transform ${
+                      enabled ? "translate-x-6" : "translate-x-1"
+                    }`}
+                  />
+                </button>
+              </div>
+            );
+          }}
+        />
+        <Column
           header="Actions"
           headerClassName="!bg-[var(--bg)]/50 !text-[var(--text-secondary)] font-semibold text-xs uppercase tracking-wider !px-6 !py-4 !border-b !border-[var(--border)] text-right"
           className="!px-6 !py-4 !border-b !border-[var(--border)] text-right"
-          style={{ width: "10%" }}
+          style={{ width: "8%" }}
           body={(ws: Workspace) => (
             <div className="flex justify-start">
               <button

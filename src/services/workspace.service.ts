@@ -10,6 +10,7 @@ export interface Workspace {
     user_id?: number;
     name?: string;
     workspace_type?: string;
+    sync_schedule_enabled?: boolean | number;
 }
 
 export interface WorkspaceType {
