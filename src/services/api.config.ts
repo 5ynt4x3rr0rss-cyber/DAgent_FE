@@ -7,6 +7,7 @@ export interface ApiConfig {
   timeout?: number;
 }
 
+
 export const defaultConfig: ApiConfig = {
   // baseUrl: 'http://122.163.121.176:3019',
   // baseUrl: 'http://localhost:3020',
